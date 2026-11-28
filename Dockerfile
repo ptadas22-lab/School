@@ -9,4 +9,5 @@ RUN pnpm build
 ENV NODE_ENV=production
 ENV PORT=3000
 EXPOSE 3000
-CMD ["node", "dist/index.js"]
+# Create or update database tables, then start the server.
+CMD ["sh", "-c", "pnpm db:migrate && node dist/index.js"]
