@@ -1,0 +1,431 @@
+.outreach-info-page {
+  padding-bottom: 0;
+}
+.outreach-info-header-inner {
+  width: calc(100% - 72px);
+  max-width: 1190px;
+  min-height: 76px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.outreach-info-nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 22px;
+  font-size: 14px;
+  font-weight: 550;
+  color: #60685a;
+}
+.outreach-info-nav a {
+  padding: 9px 2px;
+}
+.outreach-info-nav a:hover,
+.outreach-info-nav a:focus-visible {
+  color: #a34e42;
+}
+.outreach-info-nav a:focus-visible,
+.outreach-info-cta:focus-visible,
+.outreach-whatsapp-float:focus-visible,
+.outreach-inline-cta:focus-visible,
+.outreach-text-button:focus-visible {
+  outline: 3px solid #31593f;
+  outline-offset: 3px;
+}
+.outreach-info-main {
+  padding: 46px 0 76px;
+}
+.outreach-info-content {
+  width: min(100% - 40px, 860px);
+  margin: 0 auto;
+}
+.outreach-info-content h1 {
+  margin: 13px 0 15px;
+  color: #293c30;
+  font: 500 clamp(34px, 5vw, 54px) / 1.12 var(--heading-font);
+  letter-spacing: -0.7px;
+}
+.outreach-info-lead {
+  max-width: 720px;
+  margin: 0 0 32px;
+  color: #555f52;
+  font-size: 18px;
+  line-height: 1.7;
+}
+.outreach-draft-badge {
+  display: inline-flex;
+  border: 1px solid #e6c8b8;
+  border-radius: 999px;
+  padding: 6px 11px;
+  margin: 18px 0 0;
+  color: #784d40;
+  background: #fbebe4;
+  font-size: 13px;
+  font-weight: 650;
+}
+.outreach-info-section {
+  padding: 25px 0;
+  border-top: 1px solid #e7e5d9;
+}
+.outreach-info-section h2 {
+  margin: 0 0 11px;
+  color: #31593f;
+  font: 500 25px/1.25 var(--heading-font);
+}
+.outreach-info-section p {
+  max-width: 760px;
+  margin: 0 0 13px;
+  color: #475247;
+  font-size: 16px;
+  line-height: 1.75;
+}
+.outreach-info-section p:last-child {
+  margin-bottom: 0;
+}
+.outreach-inline-cta {
+  margin-top: 17px;
+  text-decoration: none;
+}
+.outreach-parent-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 30px 0 36px;
+}
+.outreach-parent-card {
+  min-height: 200px;
+  padding: 23px;
+  border: 1px solid #e7e5d9;
+  border-radius: 20px;
+  background: #fffaf0;
+}
+.outreach-parent-card > svg {
+  width: 23px;
+  height: 23px;
+  color: #bd6657;
+}
+.outreach-parent-card h2 {
+  margin: 15px 0 8px;
+  color: #31593f;
+  font: 500 21px/1.2 var(--heading-font);
+}
+.outreach-parent-card p {
+  margin: 0;
+  color: #586056;
+  font-size: 15px;
+  line-height: 1.65;
+}
+.outreach-parent-contact {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.outreach-parent-contact .hope-button {
+  flex: 0 0 auto;
+}
+.outreach-admin {
+  min-height: 45vh;
+}
+.outreach-admin .outreach-info-lead {
+  margin-bottom: 22px;
+}
+.outreach-admin-status {
+  min-height: 76px;
+}
+.outreach-admin-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin: 14px 0;
+  padding: 20px;
+  border: 1px solid #e7e5d9;
+  border-radius: 18px;
+  background: #fffaf0;
+}
+.outreach-admin-notice > svg {
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  color: #376348;
+}
+.outreach-admin-notice h2 {
+  margin: 0 0 8px;
+  color: #31593f;
+  font: 500 23px/1.25 var(--heading-font);
+}
+.outreach-admin-notice p {
+  margin: 0 0 14px;
+  color: #586056;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.outreach-admin-note {
+  margin: 12px 0 18px;
+  padding: 12px 15px;
+  border-left: 4px solid #cf7055;
+  border-radius: 6px 12px 12px 6px;
+  background: #fbebe4;
+  color: #4c443d;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.outreach-admin-totals {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+  margin: 20px 0 26px;
+}
+.outreach-admin-totals > div {
+  display: grid;
+  gap: 8px;
+  padding: 19px;
+  border: 1px solid #e7e5d9;
+  border-radius: 18px;
+  background: #fffaf0;
+}
+.outreach-admin-totals span {
+  color: #60685a;
+  font-size: 14px;
+}
+.outreach-admin-totals strong {
+  color: #31593f;
+  font: 500 34px/1 var(--heading-font);
+}
+.outreach-admin-panel {
+  margin: 24px 0;
+  padding: 20px;
+  border: 1px solid #e7e5d9;
+  border-radius: 20px;
+  background: #fffaf0;
+}
+.outreach-admin-panel > h2,
+.outreach-admin-panel-heading h2 {
+  margin: 0 0 16px;
+  color: #31593f;
+  font: 500 24px/1.2 var(--heading-font);
+}
+.outreach-admin-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+.outreach-admin-panel-heading h2 {
+  margin: 0;
+}
+.outreach-admin-panel p {
+  color: #586056;
+  font-size: 15px;
+}
+.outreach-export {
+  font-size: 14px;
+}
+.outreach-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+.outreach-table-wrap table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 14px;
+}
+.outreach-table-wrap th,
+.outreach-table-wrap td {
+  padding: 11px 9px;
+  border-bottom: 1px solid #e7e5d9;
+  white-space: nowrap;
+}
+.outreach-table-wrap th {
+  color: #31593f;
+  font-weight: 700;
+}
+.outreach-request-list {
+  display: grid;
+  gap: 14px;
+}
+.outreach-request-card {
+  padding: 17px;
+  border: 1px solid #e7e5d9;
+  border-radius: 15px;
+  background: #fffdf7;
+}
+.outreach-request-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+.outreach-request-heading h3 {
+  margin: 0;
+  color: #293c30;
+  font: 500 20px/1.3 var(--heading-font);
+}
+.outreach-request-heading time {
+  color: #73776d;
+  font-size: 13px;
+}
+.outreach-request-card dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 18px;
+  margin: 14px 0 0;
+}
+.outreach-request-card dl > div {
+  min-width: 0;
+}
+.outreach-request-card dt {
+  color: #73776d;
+  font-size: 12px;
+}
+.outreach-request-card dd {
+  margin: 3px 0 0;
+  color: #293c30;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+.outreach-request-card dd a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.outreach-request-note {
+  grid-column: 1 / -1;
+}
+.outreach-text-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0;
+  border: 0;
+  background: transparent;
+  color: #31593f;
+  font: 600 14px var(--body-font);
+  cursor: pointer;
+}
+.outreach-refresh {
+  margin-top: 2px;
+}
+.outreach-whatsapp-float {
+  position: fixed;
+  z-index: 40;
+  right: 22px;
+  bottom: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 48px;
+  padding: 0 18px;
+  border: 1px solid #31593f;
+  border-radius: 999px;
+  background: #31593f;
+  color: white !important;
+  box-shadow: 0 8px 22px #293c3030;
+  font-size: 14px;
+  font-weight: 650;
+  text-decoration: none;
+}
+.outreach-whatsapp-float:hover {
+  background: #274a34;
+  transform: translateY(-1px);
+}
+.outreach-info-page a:focus-visible,
+.outreach-info-page button:focus-visible {
+  outline: 3px solid #31593f;
+  outline-offset: 3px;
+}
+@media (max-width: 760px) {
+  .outreach-info-header-inner {
+    width: calc(100% - 32px);
+    min-height: 70px;
+    flex-wrap: wrap;
+    gap: 9px 12px;
+    padding: 10px 0 12px;
+  }
+  .outreach-info-header .hope-brand {
+    font-size: 23px;
+  }
+  .outreach-info-nav {
+    order: 3;
+    width: 100%;
+    gap: 14px;
+    font-size: 14px;
+  }
+  .outreach-info-cta {
+    margin-left: auto;
+    padding: 9px 12px;
+  }
+  .outreach-info-content {
+    width: calc(100% - 36px);
+  }
+  .outreach-info-main {
+    padding: 30px 0 52px;
+  }
+  .outreach-info-lead {
+    font-size: 17px;
+  }
+  .outreach-parent-cards {
+    grid-template-columns: 1fr;
+  }
+  .outreach-parent-card {
+    min-height: auto;
+  }
+  .outreach-parent-contact {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .outreach-admin-totals {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .outreach-admin-totals > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+  }
+  .outreach-admin-panel {
+    padding: 15px;
+  }
+  .outreach-admin-panel-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .outreach-request-card dl {
+    grid-template-columns: 1fr;
+  }
+  .outreach-request-note {
+    grid-column: 1;
+  }
+  .outreach-whatsapp-float {
+    right: 14px;
+    bottom: 14px;
+    width: 48px;
+    min-height: 48px;
+    padding: 0;
+  }
+  .outreach-whatsapp-float span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    clip-path: inset(50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .outreach-whatsapp-float {
+    transition: none;
+  }
+  .outreach-whatsapp-float:hover {
+    transform: none;
+  }
+}

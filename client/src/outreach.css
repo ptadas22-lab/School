@@ -1,0 +1,932 @@
+.schools-page {
+  min-height: 100vh;
+  color: #293c30;
+  background: #fffdf7;
+  font-family: var(--body-font, "DM Sans", sans-serif);
+}
+.schools-page *,
+.outreach-footer-extras * {
+  box-sizing: border-box;
+}
+.schools-page a,
+.outreach-footer-extras a {
+  color: inherit;
+  text-decoration: none;
+}
+.schools-page button,
+.schools-page input,
+.schools-page textarea,
+.outreach-footer-extras button,
+.outreach-footer-extras input,
+.outreach-footer-extras textarea {
+  font: inherit;
+}
+.schools-page :is(a, button, input, textarea, summary):focus-visible,
+.outreach-footer-extras :is(a, button, input, textarea, summary):focus-visible {
+  outline: 3px solid #bf704c;
+  outline-offset: 4px;
+}
+.schools-page img {
+  max-width: 100%;
+}
+.schools-page .outreach-sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  clip-path: inset(50%) !important;
+  border: 0 !important;
+}
+.outreach-header {
+  position: relative;
+  z-index: 10;
+  border-bottom: 1px solid #eeeade;
+  background: #fffdf7ed;
+}
+.outreach-header-inner {
+  width: min(1176px, calc(100% - 112px));
+  min-height: 90px;
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+}
+.outreach-header .hope-brand {
+  flex: 0 0 auto;
+  font-size: 30px;
+}
+.outreach-header .hope-logo-mascot {
+  width: 42px;
+  height: 42px;
+}
+.outreach-header .hope-logo-mascot img {
+  width: 39px;
+  height: 39px;
+  object-fit: contain;
+}
+.outreach-header-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(18px, 3vw, 38px);
+  color: #4d5c4e;
+  font-size: 14px;
+  font-weight: 550;
+}
+.outreach-header-nav a {
+  padding: 10px 0;
+}
+.outreach-header-nav a:hover,
+.outreach-mobile-nav a:hover {
+  color: #a34e42;
+}
+.outreach-header-nav a[aria-current="page"] {
+  color: #31593f;
+  font-weight: 700;
+}
+.outreach-menu-toggle {
+  display: none;
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #d9e0d0;
+  border-radius: 50%;
+  background: #fffdf7;
+  color: #31593f;
+}
+.outreach-mobile-nav {
+  display: none;
+}
+.outreach-schools-main {
+  overflow: clip;
+}
+.outreach-schools-hero,
+.outreach-section {
+  width: min(1176px, calc(100% - 112px));
+  margin-inline: auto;
+}
+.outreach-schools-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.03fr) minmax(340px, 0.97fr);
+  align-items: center;
+  gap: clamp(42px, 7vw, 92px);
+  min-height: 500px;
+  padding-block: 68px 76px;
+}
+.outreach-hero-copy {
+  max-width: 640px;
+}
+.outreach-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #68775d;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 1.65px;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+.outreach-schools-title {
+  max-width: 650px;
+  margin: 16px 0 18px;
+  color: #293c30;
+  font-family: var(--heading-font, "Fredoka", sans-serif);
+  font-size: clamp(44px, 5.5vw, 68px);
+  font-weight: 450;
+  letter-spacing: -1.7px;
+  line-height: 1.08;
+}
+.outreach-hero-lead {
+  max-width: 590px;
+  color: #626f63;
+  font-size: 18px;
+  line-height: 1.75;
+}
+.outreach-primary-button,
+.outreach-submit {
+  display: inline-flex;
+  min-height: 50px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 0;
+  border-radius: 999px;
+  background: #31593f;
+  color: #fff !important;
+  font-size: 15px;
+  font-weight: 700;
+  transition:
+    background 180ms ease,
+    transform 180ms ease;
+}
+.outreach-primary-button {
+  margin-top: 26px;
+  padding: 12px 21px;
+}
+.outreach-primary-button:hover,
+.outreach-submit:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: #264932;
+}
+.outreach-hero-figure {
+  position: relative;
+  display: grid;
+  min-height: 370px;
+  place-items: center;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid #e8e8db;
+  border-radius: 34px;
+  background: linear-gradient(145deg, #f5f1e5 0%, #edf2e6 100%);
+  box-shadow: 0 16px 36px #32452b0b;
+}
+.outreach-hero-figure::before,
+.outreach-hero-figure::after {
+  position: absolute;
+  z-index: 0;
+  border: 1px solid #b9c8ae66;
+  border-radius: 50%;
+  content: "";
+}
+.outreach-hero-figure::before {
+  width: 330px;
+  height: 330px;
+  right: -75px;
+  bottom: -126px;
+}
+.outreach-hero-figure::after {
+  width: 255px;
+  height: 255px;
+  top: -133px;
+  left: -68px;
+}
+.outreach-hero-figure img {
+  position: relative;
+  z-index: 1;
+  width: min(88%, 410px);
+  height: 330px;
+  object-fit: contain;
+}
+.outreach-section {
+  padding-block: 38px 76px;
+  scroll-margin-top: 24px;
+}
+.outreach-section-heading {
+  max-width: 740px;
+  margin-bottom: 28px;
+}
+.outreach-section-heading h2,
+.outreach-demo-copy h2 {
+  margin: 10px 0 10px;
+  color: #293c30;
+  font-family: var(--heading-font, "Fredoka", sans-serif);
+  font-size: clamp(30px, 3.5vw, 42px);
+  font-weight: 450;
+  letter-spacing: -0.6px;
+  line-height: 1.2;
+}
+.outreach-section-heading > p,
+.outreach-demo-copy > p {
+  max-width: 650px;
+  color: #687267;
+  font-size: 16px;
+  line-height: 1.75;
+}
+.outreach-step-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.outreach-step-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding: 23px 23px 25px;
+  border: 1px solid #e9e8dd;
+  border-radius: 22px;
+  background: #fffefa;
+  box-shadow: 0 5px 18px #403e2709;
+}
+.outreach-step-card:nth-child(2) {
+  background: #f8f7ef;
+}
+.outreach-step-card:nth-child(3) {
+  background: #f6f7f0;
+}
+.outreach-step-art {
+  position: relative;
+  display: grid;
+  min-height: 182px;
+  place-items: center;
+  margin: 0 0 19px;
+  overflow: hidden;
+  border: 1px solid #e8e8db;
+  border-radius: 17px;
+  background: #f5f1e5;
+}
+.outreach-express-art {
+  background: linear-gradient(140deg, #fbf6eb, #f2f4e9);
+}
+.outreach-express-mascot {
+  width: 112px;
+  height: 121px;
+  object-fit: contain;
+  object-position: bottom;
+  margin-top: -19px;
+}
+.outreach-feeling-cloud {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  left: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 5px;
+}
+.outreach-feeling-cloud span {
+  padding: 3px 8px;
+  border: 1px solid #e4e4d5;
+  border-radius: 999px;
+  background: #fffdf7;
+  color: #596a55;
+  font-size: 12px;
+  font-weight: 600;
+}
+.outreach-story-art {
+  background: linear-gradient(145deg, #f6f2e5 0%, #eff2e7 100%);
+  color: #536c4c;
+}
+.outreach-story-moon {
+  position: absolute;
+  top: 17px;
+  right: 25px;
+  color: #bf9b65;
+}
+.outreach-story-star {
+  position: absolute;
+  color: #c49f61;
+  font-size: 24px;
+}
+.outreach-story-star-a {
+  top: 30px;
+  left: 32px;
+}
+.outreach-story-star-b {
+  top: 64px;
+  right: 65px;
+  font-size: 17px;
+}
+.outreach-story-book {
+  display: grid;
+  width: 110px;
+  height: 83px;
+  place-items: center;
+  margin-top: 30px;
+  border: 1px solid #d8dfcf;
+  border-radius: 13px 13px 18px 18px;
+  background: #fffdf7;
+  color: #66805c;
+  box-shadow: 0 9px 0 #e3e6d8;
+  transform: rotate(-4deg);
+}
+.outreach-family-art {
+  background: linear-gradient(145deg, #f7f2e6 0%, #edf2e6 100%);
+}
+.outreach-family-art img {
+  width: 100%;
+  height: 181px;
+  padding: 10px 12px 0;
+  object-fit: contain;
+  object-position: center bottom;
+}
+.outreach-step-number {
+  margin-bottom: 10px;
+  color: #5f6b55;
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+}
+.outreach-step-card h3 {
+  margin: 0;
+  color: #293c30;
+  font-family: var(--heading-font, "Fredoka", sans-serif);
+  font-size: 27px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+.outreach-step-title {
+  margin-top: 6px;
+  color: #466248;
+  font-family: var(--heading-font, "Fredoka", sans-serif);
+  font-size: 20px;
+  font-weight: 450;
+  line-height: 1.35;
+}
+.outreach-step-description {
+  margin-top: 13px;
+  color: #5f6b5f;
+  font-size: 15px;
+  line-height: 1.75;
+}
+.outreach-step-audience {
+  margin-top: auto;
+  padding-top: 16px;
+  color: #31593f;
+  font-size: 14px;
+  line-height: 1.65;
+}
+.outreach-step-audience strong {
+  font-weight: 700;
+}
+.outreach-handoff {
+  padding-top: 4px;
+}
+.outreach-handoff-panel {
+  padding: clamp(24px, 4vw, 42px);
+  border: 1px solid #e7e7da;
+  border-radius: 27px;
+  background: linear-gradient(135deg, #f6f4eb 0%, #f3f4ea 100%);
+}
+.outreach-handoff-panel > h2 {
+  margin: 0 0 25px;
+  font-family: var(--heading-font, "Fredoka", sans-serif);
+  font-size: clamp(30px, 3.5vw, 40px);
+  font-weight: 450;
+  letter-spacing: -0.5px;
+  line-height: 1.2;
+}
+.outreach-handoff-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.outreach-handoff-columns section {
+  padding: 21px 22px;
+  border: 1px solid #e6e8dc;
+  border-radius: 18px;
+  background: #fffefa;
+}
+.outreach-handoff-columns h3 {
+  margin: 0 0 11px;
+  color: #31593f;
+  font-size: 17px;
+  font-weight: 700;
+}
+.outreach-handoff-columns ul {
+  display: grid;
+  gap: 9px;
+  margin: 0;
+  padding-left: 20px;
+  color: #5e6c5b;
+  font-size: 15px;
+  line-height: 1.65;
+}
+.outreach-flow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 17px;
+  margin: 25px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.outreach-flow li {
+  color: #31593f;
+  font-size: 15px;
+  font-weight: 700;
+  text-align: center;
+}
+.outreach-flow li:not(:last-child)::after {
+  display: inline-block;
+  margin-left: 17px;
+  color: #be795c;
+  content: ">";
+}
+.outreach-demo-section {
+  padding-top: 28px;
+}
+.outreach-demo-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  align-items: start;
+  gap: clamp(30px, 6vw, 78px);
+  padding: clamp(25px, 4.2vw, 45px);
+  border: 1px solid #e8e8db;
+  border-radius: 27px;
+  background: #f6f4eb;
+}
+.outreach-demo-copy {
+  padding-top: 5px;
+}
+.outreach-demo-copy h2 {
+  margin-top: 11px;
+}
+.outreach-demo-copy > p + p {
+  margin-top: 13px;
+}
+.outreach-demo-note {
+  margin-top: 19px;
+  padding: 13px 15px;
+  border-left: 3px solid #b88958;
+  border-radius: 0 9px 9px 0;
+  background: #fffdf6;
+  color: #5e6257 !important;
+  font-size: 14px !important;
+}
+.outreach-demo-form {
+  min-width: 0;
+}
+.outreach-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px 14px;
+}
+.outreach-field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 6px;
+  color: #3d4c40;
+  font-size: 14px;
+  font-weight: 650;
+}
+.outreach-field-full {
+  grid-column: 1 / -1;
+}
+.outreach-field input,
+.outreach-field textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 11px 13px;
+  border: 1px solid #d9ddd1;
+  border-radius: 10px;
+  background: #fffefa;
+  color: #293c30;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+.outreach-field textarea {
+  min-height: 108px;
+  resize: vertical;
+}
+.outreach-field input::placeholder,
+.outreach-field textarea::placeholder {
+  color: #747b70;
+}
+.outreach-field input:focus,
+.outreach-field textarea:focus {
+  border-color: #809572;
+}
+.outreach-optional {
+  color: #70766c;
+  font-weight: 450;
+}
+.outreach-child-warning {
+  margin: 14px 0 0;
+  padding: 11px 13px;
+  border-left: 3px solid #b88958;
+  border-radius: 0 8px 8px 0;
+  background: #fffdf6;
+  color: #5d6357;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.outreach-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 15px 0;
+  color: #435244;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.outreach-consent input {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  min-height: 18px;
+  margin: 2px 0 0;
+  accent-color: #31593f;
+}
+.outreach-consent strong {
+  color: #31593f;
+}
+.outreach-honeypot {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  clip-path: inset(50%) !important;
+  border: 0 !important;
+}
+.outreach-honeypot input {
+  position: absolute !important;
+  left: -10000px !important;
+  width: 1px !important;
+  height: 1px !important;
+}
+.outreach-submit {
+  padding: 12px 20px;
+  cursor: pointer;
+}
+.outreach-submit:disabled {
+  opacity: 0.72;
+  cursor: wait;
+}
+.outreach-form-status {
+  min-height: 1.6em;
+  margin-top: 13px;
+  color: #31593f;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+.outreach-form-status:empty {
+  min-height: 0;
+  margin-top: 0;
+}
+.outreach-footer-extras {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 12px 25px;
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid #e7e7db;
+  color: #626e58;
+  font-family: var(--body-font, "DM Sans", sans-serif);
+}
+.outreach-footer-disclaimer {
+  grid-column: 1 / -1;
+  color: #555f55;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.outreach-footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 17px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.outreach-footer-legal a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.outreach-footer-demo {
+  justify-self: end;
+  font-size: 14px;
+}
+.outreach-footer-demo summary {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  padding: 8px 14px;
+  border: 1px solid #d9e0d0;
+  border-radius: 999px;
+  background: #fffefa;
+  color: #31593f;
+  font-weight: 700;
+  cursor: pointer;
+}
+.outreach-footer-demo summary:hover {
+  background: #e8eedf;
+}
+.outreach-footer-demo-panel {
+  display: grid;
+  gap: 14px;
+  margin-top: 16px;
+  padding: 20px;
+  border: 1px solid #e6e8dc;
+  border-radius: 17px;
+  background: #f8f7ef;
+}
+.outreach-footer-demo-panel h2 {
+  color: #293c30;
+  font-family: var(--heading-font, "Fredoka", sans-serif);
+  font-size: 24px;
+  font-weight: 450;
+  line-height: 1.25;
+}
+.outreach-footer-demo-panel > p {
+  color: #5e6b5c;
+  font-size: 14px;
+  line-height: 1.65;
+}
+.outreach-demo-form-compact .outreach-form-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.outreach-demo-form-compact .outreach-field-full {
+  grid-column: 1 / -1;
+}
+.outreach-demo-form-compact .outreach-submit {
+  min-height: 45px;
+  font-size: 14px;
+}
+.outreach-sticky-demo {
+  position: fixed;
+  z-index: 30;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  left: 50%;
+  display: inline-flex;
+  min-height: 49px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 11px 20px;
+  border: 1px solid #264932;
+  border-radius: 999px;
+  background: #31593f;
+  box-shadow: 0 7px 22px #263f2e2e;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  transition:
+    background 180ms ease,
+    transform 180ms ease;
+}
+.outreach-sticky-demo:hover {
+  background: #264932;
+  transform: translate(-50%, -1px);
+}
+.outreach-site-footer {
+  padding-bottom: max(24px, env(safe-area-inset-bottom));
+}
+.outreach-site-footer .hope-footer-top nav {
+  flex-wrap: wrap;
+}
+@media (max-width: 900px) {
+  .outreach-schools-hero,
+  .outreach-section {
+    width: min(100% - 64px, 760px);
+  }
+  .outreach-schools-hero {
+    grid-template-columns: minmax(0, 1fr) minmax(270px, 0.8fr);
+    gap: 34px;
+  }
+  .outreach-step-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .outreach-step-card:last-child {
+    grid-column: 1 / -1;
+  }
+  .outreach-demo-wrap {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+}
+@media (max-width: 700px) {
+  .outreach-header-inner {
+    width: calc(100% - 36px);
+    min-height: 72px;
+    gap: 12px;
+  }
+  .outreach-header .hope-brand {
+    gap: 7px;
+    font-size: 24px;
+  }
+  .outreach-header .hope-logo-mascot {
+    width: 37px;
+    height: 37px;
+  }
+  .outreach-header .hope-logo-mascot img {
+    width: 35px;
+    height: 35px;
+  }
+  .outreach-header-nav {
+    display: none;
+  }
+  .outreach-menu-toggle {
+    display: inline-flex;
+  }
+  .outreach-mobile-nav {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    z-index: 11;
+    display: grid;
+    gap: 2px;
+    padding: 9px 18px 15px;
+    border-bottom: 1px solid #eeeade;
+    background: #fffdf7;
+    box-shadow: 0 14px 20px #293c3012;
+  }
+  .outreach-mobile-nav a {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    padding: 9px 10px;
+    color: #4d5c4e;
+    font-size: 15px;
+    font-weight: 550;
+  }
+  .outreach-mobile-nav a[aria-current="page"] {
+    color: #31593f;
+    font-weight: 700;
+  }
+  .outreach-schools-hero,
+  .outreach-section {
+    width: min(100% - 36px, 600px);
+  }
+  .outreach-schools-hero {
+    grid-template-columns: 1fr;
+    gap: 26px;
+    min-height: auto;
+    padding-block: 43px 48px;
+  }
+  .outreach-schools-title {
+    font-size: clamp(43px, 10vw, 58px);
+    letter-spacing: -1.2px;
+  }
+  .outreach-hero-lead {
+    font-size: 17px;
+  }
+  .outreach-hero-figure {
+    min-height: 270px;
+    border-radius: 26px;
+  }
+  .outreach-hero-figure img {
+    height: 255px;
+  }
+  .outreach-section {
+    padding-block: 24px 49px;
+  }
+  .outreach-section-heading {
+    margin-bottom: 20px;
+  }
+  .outreach-step-list {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .outreach-step-card:last-child {
+    grid-column: auto;
+  }
+  .outreach-step-card {
+    padding: 18px;
+  }
+  .outreach-step-art {
+    min-height: 170px;
+    margin-bottom: 15px;
+  }
+  .outreach-family-art img {
+    height: 169px;
+  }
+  .outreach-handoff-columns {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+  .outreach-flow {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .outreach-flow li:not(:last-child)::after {
+    display: block;
+    margin: 3px 0 0;
+    content: "↓";
+  }
+  .outreach-demo-section {
+    padding-top: 14px;
+  }
+  .outreach-demo-wrap {
+    padding: 22px 18px;
+    gap: 20px;
+  }
+  .outreach-form-grid,
+  .outreach-demo-form-compact .outreach-form-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .outreach-field-full,
+  .outreach-demo-form-compact .outreach-field-full {
+    grid-column: 1;
+  }
+  .outreach-submit {
+    width: 100%;
+  }
+  .outreach-sticky-demo {
+    right: 86px;
+    left: 12px;
+    min-height: 47px;
+    max-width: calc(100vw - 110px);
+    padding: 10px 12px;
+    font-size: 13px;
+    transform: none;
+  }
+  .outreach-sticky-demo:hover {
+    transform: translateY(-1px);
+  }
+  .outreach-footer-extras {
+    grid-template-columns: 1fr;
+    align-items: start;
+    gap: 12px;
+  }
+  .outreach-footer-disclaimer {
+    grid-column: 1;
+  }
+  .outreach-footer-demo {
+    justify-self: start;
+  }
+  .outreach-footer-demo summary {
+    min-height: 44px;
+  }
+  .outreach-footer-demo-panel {
+    padding: 16px 13px;
+  }
+}
+@media (max-width: 390px) {
+  .outreach-header-inner {
+    width: calc(100% - 28px);
+  }
+  .outreach-header .hope-brand {
+    font-size: 22px;
+  }
+  .outreach-schools-hero,
+  .outreach-section {
+    width: calc(100% - 32px);
+  }
+  .outreach-schools-title {
+    font-size: 42px;
+  }
+  .outreach-handoff-panel {
+    padding: 21px 16px;
+  }
+  .outreach-flow li {
+    font-size: 14px;
+  }
+  .outreach-sticky-demo {
+    right: 78px;
+    max-width: calc(100vw - 98px);
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .schools-page *,
+  .schools-page *::before,
+  .schools-page *::after,
+  .outreach-footer-extras *,
+  .outreach-footer-extras *::before,
+  .outreach-footer-extras *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1128, initial-scale=1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&display=swap" rel="stylesheet" />
+  <title>HopeHeart LinkedIn company cover</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { width: 1128px; height: 191px; margin: 0; overflow: hidden; }
+    body { background: #FDF1DE; }
+    #banner {
+      position: relative;
+      isolation: isolate;
+      width: 1128px;
+      height: 191px;
+      overflow: hidden;
+      background: #FDF1DE;
+      color: #2E5B3F;
+      font-family: "Fredoka", "Trebuchet MS", sans-serif;
+    }
+    .leaf-decoration { position:absolute; pointer-events:none; }
+    .leaf-left { left: 207px; top: 32px; width: 43px; height: 66px; opacity: .44; }
+    .leaf-lower { left: 221px; top: 120px; width: 29px; height: 42px; opacity: .33; transform: rotate(-14deg); }
+    .headline {
+      position: absolute;
+      left: 262px;
+      top: 50%;
+      transform: translateY(-50%);
+      margin: 0;
+      color: #2E5B3F;
+      font-family: "Fredoka", "Trebuchet MS", sans-serif;
+      font-size: 18px;
+      line-height: 1.2;
+      letter-spacing: -.22px;
+      font-weight: 600;
+      white-space: nowrap;
+      z-index: 2;
+    }
+    .family-mascot {
+      position: absolute;
+      right: 119px;
+      top: 20px;
+      width: 190px;
+      height: 151px;
+      object-fit: contain;
+      object-position: center;
+      z-index: 1;
+    }
+  </style>
+</head>
+<body>
+  <main id="banner" aria-label="HopeHeart LinkedIn company banner">
+    <svg class="leaf-decoration leaf-left" viewBox="0 0 43 66" fill="none" aria-hidden="true">
+      <path d="M19 61C19 42 23 25 34 7" stroke="#73936F" stroke-width="2" stroke-linecap="round"/>
+      <path d="M25 40C11 41 5 34 6 24C17 23 24 28 25 40Z" fill="#AFC49B"/>
+      <path d="M29 28C24 16 29 9 38 5C44 15 41 23 29 28Z" fill="#C8D5AE"/>
+      <path d="M20 53C8 52 3 46 4 37C14 36 20 42 20 53Z" fill="#D4DDBD"/>
+    </svg>
+    <svg class="leaf-decoration leaf-lower" viewBox="0 0 29 42" fill="none" aria-hidden="true">
+      <path d="M8 39C9 27 14 15 24 5" stroke="#7B9B75" stroke-width="1.7" stroke-linecap="round"/>
+      <path d="M13 27C4 27 1 22 2 15C10 14 14 19 13 27Z" fill="#C2D1AA"/>
+      <path d="M18 18C15 10 18 5 25 2C29 9 26 15 18 18Z" fill="#DBE1C4"/>
+    </svg>
+    <p class="headline">Daily moments that help children feel heard and families grow closer.</p>
+    <img class="family-mascot" src="./linkedin-right-illustration.png" alt="" />
+  </main>
+</body>
+</html>
