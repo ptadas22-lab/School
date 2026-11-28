@@ -162,31 +162,6 @@ function feelingIcon(id: string) {
     </span>
   );
 }
-function Doodles({ side }: { side: "left" | "right" }) {
-  return (
-    <span className={`cw-doodle cw-doodle-${side}`} aria-hidden="true">
-      <svg viewBox="0 0 60 50" width="60" height="50">
-        <path
-          className="cw-doodle-star"
-          d="M30 6l4 10 10 1-8 7 3 10-9-6-9 6 3-10-8-7 10-1z"
-        />
-        <path
-          className="cw-doodle-leaf"
-          d={
-            side === "left"
-              ? "M14 44c-8-6-6-14 2-16 4 6 4 12-2 16z"
-              : "M48 44c8-6 6-14-2-16-4 6-4 12 2 16z"
-          }
-        />
-        <path
-          className="cw-doodle-spark"
-          d={side === "left" ? "M6 20v8M2 24h8" : "M54 20v8M50 24h8"}
-        />
-      </svg>
-    </span>
-  );
-}
-
 type Moment = FlowMoment & {
   title: string;
   subtitle: string;
@@ -261,11 +236,6 @@ function App() {
 
   return (
     <div id="top" className="hope-site cw-site">
-      <span className="cw-bg-blob cw-bg-blob-a" aria-hidden="true" />
-      <span className="cw-bg-blob cw-bg-blob-b" aria-hidden="true" />
-      <span className="cw-bg-blob cw-bg-blob-c" aria-hidden="true" />
-      <span className="cw-bg-dots cw-bg-dots-a" aria-hidden="true" />
-      <span className="cw-bg-dots cw-bg-dots-b" aria-hidden="true" />
 
       <div className="cw-page">
         <CwHeader current="home" />
@@ -275,13 +245,6 @@ function App() {
             <div className="cw-hero-copy">
               <span className="cw-chip-tilt">
                 <span>A softer moment, together</span>
-                <svg viewBox="0 0 40 30" width="40" height="30" aria-hidden="true">
-                  <path
-                    className="cw-doodle-star"
-                    d="M14 4l3 7 7 1-5 5 2 7-7-4-7 4 2-7-5-5 7-1z"
-                  />
-                  <path className="cw-doodle-spark" d="M32 18v8M28 22h8" />
-                </svg>
               </span>
               <h1 id="hope-title">
                 Five calm minutes for your <em>whole family.</em>
@@ -310,9 +273,7 @@ function App() {
             <div className="cw-section-head">
               <span className="cw-eyebrow">Your daily five</span>
               <h2 id="daily-title">
-                <Doodles side="left" />
                 One small moment at a time
-                <Doodles side="right" />
               </h2>
               <p>
                 Go through all five together, or pick just one. There’s no need

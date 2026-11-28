@@ -5,10 +5,6 @@ const stars = [
   [262, 92, 5],
   [330, 150, 8],
   [210, 190, 4],
-  [400, 210, 5],
-  [120, 230, 4],
-  [300, 250, 4],
-  [450, 140, 4],
 ] as const;
 
 function Star({ x, y, r }: { x: number; y: number; r: number }) {
@@ -55,18 +51,13 @@ export default function HeroScene() {
           </radialGradient>
         </defs>
 
-        {/* back sand blob, peeking out top-right */}
-        <ellipse className="hs-sand" cx="440" cy="70" rx="70" ry="52" />
 
         <g clipPath="url(#hs-blob)">
           <rect width="560" height="560" className="hs-sky" />
-          {/* milky way swirl */}
+          <circle cx="420" cy="120" r="34" className="hs-moon-glow" />
           <path
-            className="hs-swirl"
-            d="M330 40c-40 60 40 90 0 150s30 90 10 140"
-            fill="none"
-            strokeWidth="26"
-            strokeLinecap="round"
+            className="hs-moon"
+            d="M428 92a30 30 0 1 0 18 52a25 25 0 1 1 -18 -52Z"
           />
           {stars.map(([x, y, r]) => (
             <Star key={`${x}-${y}`} x={x} y={y} r={r} />
@@ -109,45 +100,8 @@ export default function HeroScene() {
           />
         </g>
 
-        {/* round badge, top right */}
-        <g transform="translate(470 118)">
-          <circle r="62" className="hs-badge" />
-          <circle r="44" className="hs-badge-ring" fill="none" />
-          <path
-            className="hs-moon"
-            d="M8 -22a24 24 0 1 0 14 40a20 20 0 1 1 -14 -40Z"
-          />
-          <defs>
-            <path id="hs-badge-text" d="M0 0m-50 0a50 50 0 1 1 100 0a50 50 0 1 1 -100 0" />
-          </defs>
-          <text className="hs-badge-text">
-            <textPath href="#hs-badge-text" startOffset="0">
-              CALM · CURIOUS · CARED FOR · EVERY DAY ·
-            </textPath>
-          </text>
-        </g>
-
-        {/* sparkles outside the blob */}
-        <path
-          className="hs-sparkle"
-          d="M40 260v24M28 272h24M520 470v18M511 479h18M206 20v16M198 28h16"
-          strokeWidth="2.5"
-          strokeLinecap="round"
-        />
-        <path
-          className="hs-doodle"
-          d="M536 360c14 10-10 22 4 32s-10 22 4 32"
-          fill="none"
-          strokeWidth="2.5"
-          strokeLinecap="round"
-        />
       </svg>
 
-      <span className="hs-bubble" aria-hidden="true">
-        Pause &amp;
-        <br />
-        play
-      </span>
       <span className="hs-pill">Every day can begin gently.</span>
     </div>
   );
