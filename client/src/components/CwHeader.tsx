@@ -16,12 +16,12 @@ const links: { page: Page | "safety"; href: string; label: string }[] = [
 export function CwLogo() {
   return (
     <a className="cw-logo" href={attributedHref("/")} aria-label="HopeHeart home">
-      <span className="cw-logo-word">
-        Hope
-        <br />
-        <span>Heart</span>
+      <span className="cw-logo-mark" aria-hidden="true">
+        <img src={CW_MASCOT} alt="" />
       </span>
-      <img src={CW_MASCOT} alt="" />
+      <span className="cw-logo-word">
+        Hope<span>Heart</span>
+      </span>
     </a>
   );
 }

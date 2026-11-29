@@ -1220,3 +1220,32 @@
 .cw-site .safety-section .safety-card { max-width: none; width: 100%; margin: 0; }
 .cw-site .safety-copy { flex: 1; min-width: 0; }
 .cw-site .safety-copy > * { max-width: none; }
+
+/* Logo lockup: mascot badge + one-line wordmark */
+.cw-site .cw-logo,
+.cw-logo { align-items: center; gap: 10px; }
+.cw-logo-mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #fbe3d9;
+  box-shadow: inset 0 0 0 2px #f6cdbd;
+}
+.cw-logo .cw-logo-mark img { width: 40px; height: 40px; margin: 0; object-fit: contain; }
+.cw-logo-word {
+  font-family: var(--cw-display);
+  font-weight: 600;
+  font-size: 30px;
+  line-height: 1;
+  letter-spacing: -0.3px;
+  color: var(--cw-ink);
+  white-space: nowrap;
+}
+@media (max-width: 640px) {
+  .cw-logo-mark { width: 44px; height: 44px; }
+  .cw-logo .cw-logo-mark img { width: 34px; height: 34px; }
+  .cw-logo-word { font-size: 26px; }
+}
