@@ -751,7 +751,7 @@
   .cw-strip-dot,
   .cw-strip-spark { display: none; }
   .hs-bubble { width: 80px; height: 80px; font-size: 16px; }
-  .hs-pill { font-size: 13px; }
+  .hs-pill { font-size: 14px; }
   .cw-moods { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cw-footer nav { gap: 4px 20px; }
   .cw-site .safety-card { flex-direction: column; padding: 22px 18px; }
@@ -1248,4 +1248,147 @@
   .cw-logo-mark { width: 44px; height: 44px; }
   .cw-logo .cw-logo-mark img { width: 34px; height: 34px; }
   .cw-logo-word { font-size: 26px; }
+}
+
+/* =================== Schools page (refined) =================== */
+.cw-site .outreach-schools-hero,
+.cw-site .outreach-section { width: 100%; margin-inline: 0; }
+.cw-site .outreach-schools-hero {
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
+  padding-block: 72px 88px;
+  min-height: 0;
+}
+.cw-site .outreach-hero-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; max-width: 600px; }
+.cw-site .outreach-schools-title { margin: 0; }
+.cw-site .outreach-hero-lead { margin: 0; color: var(--cw-ink-soft); }
+.cw-site .outreach-eyebrow { color: var(--cw-orange); letter-spacing: 0.08em; display: inline-flex; align-items: center; gap: 6px; }
+.sch-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
+.cw-site .sch-secondary-link,
+.cw-site .sch-try a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-family: var(--cw-display);
+  font-weight: 600;
+  font-size: 17px;
+  color: var(--cw-hub);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 2px;
+}
+.sch-hero-points { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 4px 0 0; padding: 0; list-style: none; }
+.sch-hero-points li { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; color: var(--cw-ink-soft); }
+.sch-hero-points svg { color: var(--cw-hub); }
+
+.cw-site .outreach-section { padding-block: 40px 88px; }
+.cw-site .outreach-section-heading { display: flex; flex-direction: column; gap: 10px; margin-bottom: 36px; max-width: 760px; }
+.cw-site .outreach-section-heading h2 { margin: 0; }
+.sch-section-lead { margin: 0; font-size: 18px; color: var(--cw-ink-soft); line-height: 1.6; }
+.cw-site .outreach-step-card { height: 100%; display: flex; flex-direction: column; gap: 8px; }
+.cw-site .outreach-step-card h3,
+.cw-site .outreach-step-card p { margin: 0; }
+.cw-site .outreach-step-audience { margin-top: auto !important; padding-top: 10px; border-top: 1px solid rgba(34, 48, 63, 0.12); }
+.cw-site .outreach-feeling-cloud span { font-size: 14px; }
+.sch-try { margin: 28px 0 0; font-size: 17px; color: var(--cw-ink-soft); }
+
+/* How it works */
+.cw-site .outreach-handoff-panel { padding: 48px; display: flex; flex-direction: column; gap: 14px; }
+.cw-site .outreach-handoff-panel > h2 { margin: 0 0 12px; }
+.cw-site .sch-eyebrow-light { color: #f6d98b; }
+.sch-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+  counter-reset: none;
+}
+.sch-steps li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 20px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #eef4ee;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.sch-steps strong { font-family: var(--cw-display); font-weight: 600; font-size: 20px; color: #fff; }
+.sch-step-num {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #f6d98b;
+  color: var(--cw-ink);
+  font-family: var(--cw-display);
+  font-weight: 600;
+  font-size: 17px;
+  margin-bottom: 6px;
+  flex: none;
+}
+.cw-site .outreach-handoff-columns section { padding: 24px; }
+.cw-site .outreach-handoff-columns h3 { margin: 0 0 12px; }
+.sch-checks { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.sch-checks li { display: flex; gap: 10px; align-items: flex-start; font-size: 16px; line-height: 1.5; color: var(--cw-ink); }
+.sch-checks svg { flex: none; margin-top: 3px; color: var(--cw-hub); }
+
+/* FAQ */
+.sch-faq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.sch-faq details {
+  background: #fff;
+  border: 1px solid var(--cw-line);
+  border-radius: 20px;
+  padding: 4px 22px;
+}
+.sch-faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 60px;
+  list-style: none;
+  cursor: pointer;
+  font-family: var(--cw-display);
+  font-weight: 600;
+  font-size: 18px;
+  color: var(--cw-ink);
+}
+.sch-faq summary::-webkit-details-marker { display: none; }
+.sch-faq summary svg { flex: none; transition: transform 0.2s ease; color: var(--cw-ink-soft); }
+.sch-faq details[open] summary svg { transform: rotate(180deg); }
+.sch-faq p { margin: 0 0 18px; font-size: 16px; line-height: 1.6; color: var(--cw-ink-soft); }
+.sch-faq a { color: var(--cw-hub); text-decoration: underline; }
+
+/* Demo */
+.cw-site .outreach-demo-wrap { padding: 48px; gap: 56px; }
+.cw-site .outreach-demo-copy { display: flex; flex-direction: column; gap: 16px; }
+.cw-site .outreach-demo-copy h2,
+.cw-site .outreach-demo-copy > p { margin: 0; }
+.sch-next { display: flex; flex-direction: column; gap: 14px; margin: 6px 0; padding: 0; list-style: none; }
+.sch-next li { display: flex; gap: 12px; align-items: flex-start; font-size: 16px; line-height: 1.5; color: var(--cw-ink); }
+.sch-next .sch-step-num { margin: 0; background: #fbe3d9; }
+.cw-site .outreach-demo-note { border: 0 !important; background: transparent !important; padding: 0 !important; color: var(--cw-ink-soft); }
+.cw-site .outreach-demo-note a { color: var(--cw-hub); text-decoration: underline; font-weight: 600; }
+
+@media (prefers-reduced-motion: reduce) { .sch-faq summary svg { transition: none; } }
+@media (max-width: 960px) {
+  .cw-site .outreach-schools-hero { grid-template-columns: 1fr; padding-block: 32px 56px; }
+  .cw-site .outreach-schools-hero .hs { justify-self: center; }
+  .sch-steps { grid-template-columns: 1fr; }
+  .sch-faq { grid-template-columns: 1fr; }
+  .cw-site .outreach-demo-wrap { grid-template-columns: 1fr; padding: 28px 20px; gap: 32px; }
+  .cw-site .outreach-handoff-panel { padding: 28px 20px; }
+}
+@media (max-width: 760px) {
+  .cw-site .outreach-step-list { grid-template-columns: 1fr; }
+  .cw-site .outreach-handoff-columns { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .cw-site .outreach-submit { width: 100%; justify-content: center; font-size: 17px; padding: 0 20px; white-space: nowrap; }
 }

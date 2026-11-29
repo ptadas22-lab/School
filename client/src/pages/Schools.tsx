@@ -2,11 +2,15 @@ import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
   BookOpen,
+  Check,
+  ChevronDown,
   Heart,
+  MessageCircle,
   Moon,
   School,
   Sprout,
 } from "lucide-react";
+import HeroScene from "@/components/HeroScene";
 import DemoForm from "@/components/DemoForm";
 import CwPage from "@/components/CwPage";
 import PageMetadata from "@/components/PageMetadata";
@@ -14,6 +18,7 @@ import {
   attributedHref,
   FAMILY_ILLUSTRATION,
   trackOutreachEvent,
+  WHATSAPP_URL,
 } from "@/lib/outreach";
 
 function Schools() {
@@ -69,35 +74,42 @@ function Schools() {
         >
           <div className="outreach-hero-copy">
             <span className="outreach-eyebrow">
-              <School size={15} aria-hidden="true" /> For schools
+              <School size={15} aria-hidden="true" /> For preschools
             </span>
             <h1 className="outreach-schools-title" id="schools-title">
               Small moments. Stronger parent trust.
             </h1>
             <p className="outreach-hero-lead">
-              Three simple daily experiences bring children, families and your
-              preschool closer, without adding hassle for teachers.
+              Simple daily moments bring children, families and your preschool
+              closer, without adding hassle for teachers.
             </p>
-            <a
-              className="outreach-primary-button"
-              href="#demo"
-              onClick={() =>
-                trackOutreachEvent("button_click", "schools_demo_hero")
-              }
-            >
-              Book a 15-minute demo <ArrowRight size={18} aria-hidden="true" />
-            </a>
+            <div className="sch-hero-actions">
+              <a
+                className="outreach-primary-button"
+                href="#demo"
+                onClick={() =>
+                  trackOutreachEvent("button_click", "schools_demo_hero")
+                }
+              >
+                Book a 15-minute demo <ArrowRight size={18} aria-hidden="true" />
+              </a>
+              <a className="sch-secondary-link" href={attributedHref("/#daily")}>
+                See what families get <ArrowRight size={16} aria-hidden="true" />
+              </a>
+            </div>
+            <ul className="sch-hero-points" aria-label="Why preschools choose HopeHeart">
+              <li>
+                <Check size={16} aria-hidden="true" /> No extra work for teachers
+              </li>
+              <li>
+                <Check size={16} aria-hidden="true" /> About five minutes a day at home
+              </li>
+              <li>
+                <Check size={16} aria-hidden="true" /> No scores, no streaks
+              </li>
+            </ul>
           </div>
-          <figure className="outreach-hero-figure">
-            <img
-              src="/images/hopebuddy.webp"
-              alt="HopeBuddy, HopeHeart’s coral heart mascot with a little green sprout."
-            />
-            <figcaption className="outreach-sr-only">
-              HopeBuddy welcomes children and families to share small daily
-              moments.
-            </figcaption>
-          </figure>
+          <HeroScene />
         </section>
 
         <section
@@ -106,9 +118,14 @@ function Schools() {
         >
           <div className="outreach-section-heading">
             <span className="outreach-eyebrow">
-              <Sprout size={15} aria-hidden="true" /> Three small steps
+              <Sprout size={15} aria-hidden="true" /> What families get
             </span>
             <h2 id="outreach-steps-title">Three simple daily experiences</h2>
+            <p className="sch-section-lead">
+              Families meet them as the daily five: a feelings check-in, a
+              breathing pause, a little game, a short story and a weekly family
+              idea. They can do one or all five, in any order.
+            </p>
           </div>
           <ol className="outreach-step-list">
             <li>
@@ -124,20 +141,20 @@ function Schools() {
                     loading="lazy"
                   />
                   <div className="outreach-feeling-cloud" aria-hidden="true">
-                    <span>happy</span>
-                    <span>calm</span>
-                    <span>excited</span>
-                    <span>worried</span>
-                    <span>sad</span>
+                    {["happy", "calm", "worried", "sad", "angry", "tired"].map(
+                      feeling => (
+                        <span key={feeling}>{feeling}</span>
+                      )
+                    )}
                   </div>
                 </figure>
                 <span className="outreach-step-number">01</span>
                 <h3 id="express-heading">Express</h3>
                 <p className="outreach-step-title">Let feelings lead.</p>
                 <p className="outreach-step-description">
-                  Children choose how they feel: happy, calm, excited, worried
-                  or sad. Naming a feeling builds emotional awareness and can
-                  open a warm conversation at home.
+                  Children choose how they feel: happy, calm, worried, sad,
+                  angry or tired. Naming a feeling builds emotional awareness
+                  and can open a warm conversation at home.
                 </p>
                 <p className="outreach-step-audience">
                   <strong>For children:</strong> a safe way to express
@@ -216,6 +233,12 @@ function Schools() {
               </article>
             </li>
           </ol>
+          <p className="sch-try">
+            Want to see it as a parent would?{" "}
+            <a href={attributedHref("/#daily")}>
+              Try today’s daily five <ArrowRight size={15} aria-hidden="true" />
+            </a>
+          </p>
         </section>
 
         <section
@@ -223,33 +246,118 @@ function Schools() {
           aria-labelledby="handoff-title"
         >
           <div className="outreach-handoff-panel">
+            <span className="outreach-eyebrow sch-eyebrow-light">
+              How it works
+            </span>
             <h2 id="handoff-title">A simple handoff</h2>
+            <ol
+              className="sch-steps"
+              aria-label="Preschool introduces, HopeHeart manages, families connect"
+            >
+              <li>
+                <span className="sch-step-num">1</span>
+                <strong>Preschool introduces</strong>
+                <span>Share HopeHeart with parents in your usual way.</span>
+              </li>
+              <li>
+                <span className="sch-step-num">2</span>
+                <strong>HopeHeart manages</strong>
+                <span>We look after the platform and support parents.</span>
+              </li>
+              <li>
+                <span className="sch-step-num">3</span>
+                <strong>Families connect</strong>
+                <span>Five small moments at home, at their own pace.</span>
+              </li>
+            </ol>
             <div className="outreach-handoff-columns">
               <section aria-labelledby="preschool-brings-title">
-                <h3 id="preschool-brings-title">Your preschool brings:</h3>
-                <ul>
-                  <li>introduces HopeHeart to parents</li>
-                  <li>shares what matters to families</li>
-                  <li>encourages parents to join the daily routine</li>
+                <h3 id="preschool-brings-title">Your preschool brings</h3>
+                <ul className="sch-checks">
+                  <li>
+                    <Check size={17} aria-hidden="true" /> Introduces HopeHeart
+                    to parents
+                  </li>
+                  <li>
+                    <Check size={17} aria-hidden="true" /> Shares what matters to
+                    families
+                  </li>
+                  <li>
+                    <Check size={17} aria-hidden="true" /> Encourages parents to
+                    join the daily routine
+                  </li>
                 </ul>
               </section>
               <section aria-labelledby="hopeheart-handles-title">
-                <h3 id="hopeheart-handles-title">HopeHeart handles:</h3>
-                <ul>
-                  <li>technology and platform upkeep</li>
-                  <li>parent registration and support</li>
-                  <li>daily moods, stories and activities</li>
+                <h3 id="hopeheart-handles-title">HopeHeart handles</h3>
+                <ul className="sch-checks">
+                  <li>
+                    <Check size={17} aria-hidden="true" /> Technology and platform
+                    upkeep
+                  </li>
+                  <li>
+                    <Check size={17} aria-hidden="true" /> Parent registration and
+                    support
+                  </li>
+                  <li>
+                    <Check size={17} aria-hidden="true" /> Daily moods, stories and
+                    activities
+                  </li>
                 </ul>
               </section>
             </div>
-            <ol
-              className="outreach-flow"
-              aria-label="Preschool introduces, HopeHeart manages, families connect"
-            >
-              <li>Preschool introduces</li>
-              <li>HopeHeart manages</li>
-              <li>Families connect</li>
-            </ol>
+          </div>
+        </section>
+
+        <section className="outreach-section" aria-labelledby="faq-title">
+          <div className="outreach-section-heading">
+            <span className="outreach-eyebrow">
+              <MessageCircle size={15} aria-hidden="true" /> Questions schools ask
+            </span>
+            <h2 id="faq-title">Good to know</h2>
+          </div>
+          <div className="sch-faq">
+            <details>
+              <summary>
+                Does this add work for teachers? <ChevronDown size={18} aria-hidden="true" />
+              </summary>
+              <p>
+                No. Your preschool introduces HopeHeart to parents. HopeHeart
+                looks after the platform, parent registration and support, and
+                the daily moods, stories and activities.
+              </p>
+            </details>
+            <details>
+              <summary>
+                How much time does it take families? <ChevronDown size={18} aria-hidden="true" />
+              </summary>
+              <p>
+                Each moment takes between 30 seconds and 5 minutes. Families
+                can do one, or all five, whenever it suits them. There are no
+                streaks to keep up.
+              </p>
+            </details>
+            <details>
+              <summary>
+                Is HopeHeart a medical or therapy service? <ChevronDown size={18} aria-hidden="true" />
+              </summary>
+              <p>
+                No. HopeHeart is a wellbeing and family-time tool. It does not
+                diagnose or treat conditions and does not replace professional
+                care.
+              </p>
+            </details>
+            <details>
+              <summary>
+                What information does the demo form collect? <ChevronDown size={18} aria-hidden="true" />
+              </summary>
+              <p>
+                Only the adult contact details you enter, so we can follow up.
+                Please don’t include a child’s name or health information. You
+                can read more in our{" "}
+                <a href={attributedHref("/privacy")}>privacy note</a>.
+              </p>
+            </details>
           </div>
         </section>
 
@@ -268,9 +376,34 @@ function Schools() {
                 Tell us a little about your school and the best way to reach
                 you.
               </p>
+              <ol className="sch-next">
+                <li>
+                  <span className="sch-step-num">1</span>
+                  <span>
+                    <strong>Send this form.</strong> Adult contact details only.
+                  </span>
+                </li>
+                <li>
+                  <span className="sch-step-num">2</span>
+                  <span>
+                    <strong>We get in touch</strong> on WhatsApp or email to
+                    find a time.
+                  </span>
+                </li>
+                <li>
+                  <span className="sch-step-num">3</span>
+                  <span>
+                    <strong>A 15-minute walkthrough</strong> of what families
+                    see, plus your questions.
+                  </span>
+                </li>
+              </ol>
               <p className="outreach-demo-note">
-                This form sends a demo request; a time is not scheduled
-                automatically. Please share adult contact details only.
+                A time is not booked automatically. Prefer to chat first?{" "}
+                <a href={WHATSAPP_URL} target="_blank" rel="noreferrer">
+                  Message us on WhatsApp
+                </a>
+                .
               </p>
             </div>
             <DemoForm idPrefix="demo" />
