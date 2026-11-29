@@ -1,0 +1,17 @@
+# Optional: runs the MySQL database for HopeHeart in Docker.
+# Start it with:  docker compose up -d
+services:
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: hopeheart
+      MYSQL_USER: hopeheart
+      MYSQL_PASSWORD: hopeheart123
+      MYSQL_ROOT_PASSWORD: hopeheart-root
+    ports:
+      - "3306:3306"
+    volumes:
+      - hopeheart-db:/var/lib/mysql
+volumes:
+  hopeheart-db:
