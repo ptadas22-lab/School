@@ -1392,3 +1392,129 @@
 @media (max-width: 640px) {
   .cw-site .outreach-submit { width: 100%; justify-content: center; font-size: 17px; padding: 0 20px; white-space: nowrap; }
 }
+
+/* =================== Schools page v3 =================== */
+.sch-tint-sun { --tint: #fbe7b8; --accent: var(--cw-sun); }
+.sch-tint-leaf { --tint: #dcebd8; --accent: var(--cw-leaf); }
+.sch-tint-ember { --tint: #fbdccd; --accent: var(--cw-ember); }
+.sch-tint-sky { --tint: #d9e9f4; --accent: var(--cw-sky); }
+.sch-tint-night { --tint: #e2dff0; --accent: var(--cw-night); }
+
+.cw-site .outreach-schools-title em { font-style: normal; color: var(--cw-orange); display: block; }
+
+/* Phone mock: what parents see */
+.sch-phone-wrap { margin: 0; justify-self: center; display: flex; flex-direction: column; align-items: center; gap: 14px; position: relative; }
+.sch-phone-wrap::before {
+  content: "";
+  position: absolute;
+  inset: 8% -14% 14% -14%;
+  z-index: 0;
+  background: #e6efe1;
+  border-radius: 58% 42% 55% 45% / 48% 58% 42% 52%;
+}
+.sch-phone {
+  position: relative;
+  z-index: 1;
+  width: min(340px, 100%);
+  padding: 22px 18px 18px;
+  border-radius: 36px;
+  background: #fff;
+  border: 8px solid var(--cw-ink);
+  box-shadow: 0 30px 60px -30px rgba(34, 48, 63, 0.45);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.sch-phone-top { display: flex; align-items: center; gap: 10px; }
+.sch-phone-top img { width: 44px; height: 44px; border-radius: 50%; background: #fbe3d9; padding: 4px; }
+.sch-phone-top span { display: block; font-size: 13px; color: var(--cw-ink-soft); line-height: 1.2; }
+.sch-phone-top strong { font-family: var(--cw-display); font-weight: 600; font-size: 19px; color: var(--cw-ink); line-height: 1.2; }
+.sch-phone-list { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.sch-phone-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 16px;
+  background: var(--tint);
+}
+.sch-phone-icon { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: #fff; flex: none; }
+.sch-phone-text { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.sch-phone-text strong { font-family: var(--cw-display); font-weight: 600; font-size: 16px; color: var(--cw-ink); }
+.sch-phone-text small { font-size: 13px; color: var(--cw-ink-soft); }
+.sch-phone-done { color: var(--cw-hub); flex: none; }
+.sch-phone-foot { margin: 2px 0 0; text-align: center; font-size: 13px; color: var(--cw-ink-soft); }
+.sch-phone-caption { position: relative; z-index: 1; font-family: var(--cw-display); font-weight: 500; font-size: 15px; color: var(--cw-ink-soft); }
+
+/* Why */
+.sch-why { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.sch-why article {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 28px;
+  border-radius: 24px;
+  background: #fff;
+  border: 1px solid var(--cw-line);
+}
+.sch-why-icon { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: var(--tint); color: var(--cw-ink); }
+.sch-why h3 { margin: 4px 0 0; font-family: var(--cw-display); font-weight: 600; font-size: 22px; color: var(--cw-ink); }
+.sch-why p { margin: 0; font-size: 16px; line-height: 1.6; color: var(--cw-ink-soft); }
+
+/* Daily five */
+.sch-five { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.sch-five li {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 22px 20px;
+  border-radius: 24px;
+  background: var(--tint);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+}
+.sch-five-icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--accent); color: #fff; }
+.sch-five-time { align-self: flex-start; margin-top: 6px; padding: 2px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.75); font-size: 13px; font-weight: 600; color: var(--cw-ink); }
+.sch-five h3 { margin: 0; font-family: var(--cw-display); font-weight: 600; font-size: 21px; color: var(--cw-ink); }
+.sch-five p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--cw-ink); }
+
+/* How it works */
+.sch-flow { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 0; padding: 0; list-style: none; }
+.sch-flow::before {
+  content: "";
+  position: absolute;
+  top: 26px;
+  left: 16%;
+  right: 16%;
+  border-top: 2px dashed #cfdcc8;
+  z-index: 0;
+}
+.sch-flow li { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; padding: 0 12px; }
+.sch-flow .sch-step-num { width: 54px; height: 54px; font-size: 22px; background: var(--cw-hub); color: #fff; margin: 0; box-shadow: 0 0 0 8px var(--cw-cream); }
+.sch-flow h3 { margin: 6px 0 0; font-family: var(--cw-display); font-weight: 600; font-size: 21px; color: var(--cw-ink); }
+.sch-flow p { margin: 0; font-size: 16px; line-height: 1.6; color: var(--cw-ink-soft); max-width: 30ch; }
+
+@media (max-width: 1100px) {
+  .sch-five { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 960px) {
+  .sch-phone-wrap { margin-top: 12px; }
+  .sch-why { grid-template-columns: 1fr; }
+  .sch-flow { grid-template-columns: 1fr; gap: 28px; }
+  .sch-flow::before { display: none; }
+  .sch-flow li { flex-direction: row; text-align: left; align-items: flex-start; gap: 16px; padding: 0; }
+  .sch-flow li > div, .sch-flow li { flex-wrap: wrap; }
+}
+@media (max-width: 640px) {
+  .sch-five { grid-template-columns: 1fr 1fr; }
+  .sch-five li:last-child { grid-column: span 2; }
+  .sch-phone-wrap::before { inset: 6% -4% 12% -4%; }
+}
+@media (max-width: 400px) {
+  .sch-five { grid-template-columns: 1fr; }
+  .sch-five li:last-child { grid-column: auto; }
+}
+@media (max-width: 960px) {
+  .sch-flow li { display: grid; grid-template-columns: 54px minmax(0, 1fr); column-gap: 16px; row-gap: 4px; text-align: left; align-items: start; }
+  .sch-flow .sch-step-num { grid-row: span 2; }
+  .sch-flow h3 { margin: 12px 0 0; }
+}

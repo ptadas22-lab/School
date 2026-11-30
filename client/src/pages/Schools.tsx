@@ -4,22 +4,69 @@ import {
   BookOpen,
   Check,
   ChevronDown,
+  Clock3,
+  Flower2,
   Heart,
+  HeartHandshake,
   MessageCircle,
-  Moon,
   School,
+  ShieldCheck,
+  Sparkles,
   Sprout,
+  Sun,
+  Users,
 } from "lucide-react";
-import HeroScene from "@/components/HeroScene";
 import DemoForm from "@/components/DemoForm";
 import CwPage from "@/components/CwPage";
 import PageMetadata from "@/components/PageMetadata";
 import {
   attributedHref,
-  FAMILY_ILLUSTRATION,
   trackOutreachEvent,
   WHATSAPP_URL,
 } from "@/lib/outreach";
+
+const moments = [
+  {
+    label: "Check in",
+    time: "30 sec",
+    icon: Sun,
+    tone: "sun",
+    done: true,
+    text: "The child picks one of six feelings. A kind message and a tip for the grown-up follow.",
+  },
+  {
+    label: "Breathe",
+    time: "2 min",
+    icon: Flower2,
+    tone: "leaf",
+    done: true,
+    text: "A gentle flower-breathing pause, at the child’s own pace.",
+  },
+  {
+    label: "Play",
+    time: "2 min",
+    icon: Sparkles,
+    tone: "ember",
+    done: false,
+    text: "A tiny game to notice, imagine and laugh together.",
+  },
+  {
+    label: "Read together",
+    time: "3 min",
+    icon: BookOpen,
+    tone: "sky",
+    done: false,
+    text: "A short story about kindness, honesty, respect or courage.",
+  },
+  {
+    label: "This week",
+    time: "5 min",
+    icon: HeartHandshake,
+    tone: "night",
+    done: false,
+    text: "A no-prep family idea, like a slow walk or a thank-you note.",
+  },
+] as const;
 
 function Schools() {
   const [showStickyDemo, setShowStickyDemo] = useState(false);
@@ -77,11 +124,12 @@ function Schools() {
               <School size={15} aria-hidden="true" /> For preschools
             </span>
             <h1 className="outreach-schools-title" id="schools-title">
-              Small moments. Stronger parent trust.
+              Small moments. <em>Stronger parent trust.</em>
             </h1>
             <p className="outreach-hero-lead">
-              Simple daily moments bring children, families and your preschool
-              closer, without adding hassle for teachers.
+              HopeHeart gives your families five short moments to share at home
+              each day. Your preschool introduces it. We handle everything
+              else.
             </p>
             <div className="sch-hero-actions">
               <a
@@ -94,219 +142,146 @@ function Schools() {
                 Book a 15-minute demo <ArrowRight size={18} aria-hidden="true" />
               </a>
               <a className="sch-secondary-link" href={attributedHref("/#daily")}>
-                See what families get <ArrowRight size={16} aria-hidden="true" />
+                Try it as a parent <ArrowRight size={16} aria-hidden="true" />
               </a>
             </div>
-            <ul className="sch-hero-points" aria-label="Why preschools choose HopeHeart">
-              <li>
-                <Check size={16} aria-hidden="true" /> No extra work for teachers
-              </li>
-              <li>
-                <Check size={16} aria-hidden="true" /> About five minutes a day at home
-              </li>
-              <li>
-                <Check size={16} aria-hidden="true" /> No scores, no streaks
-              </li>
-            </ul>
           </div>
-          <HeroScene />
+
+          <figure className="sch-phone-wrap" aria-labelledby="sch-phone-caption">
+            <div className="sch-phone">
+              <div className="sch-phone-top">
+                <img src="/images/hopebuddy.webp" alt="" />
+                <div>
+                  <span>Today from</span>
+                  <strong>Your preschool</strong>
+                </div>
+              </div>
+              <ul className="sch-phone-list">
+                {moments.map(moment => {
+                  const Icon = moment.icon;
+                  return (
+                    <li key={moment.label} className={`sch-tint-${moment.tone}`}>
+                      <span className="sch-phone-icon" aria-hidden="true">
+                        <Icon size={18} />
+                      </span>
+                      <span className="sch-phone-text">
+                        <strong>{moment.label}</strong>
+                        <small>{moment.time}</small>
+                      </span>
+                      {moment.done && (
+                        <Check className="sch-phone-done" size={18} aria-label="done" />
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+              <p className="sch-phone-foot">No scores. No streaks. Just time together.</p>
+            </div>
+            <figcaption id="sch-phone-caption" className="sch-phone-caption">
+              What parents see each day
+            </figcaption>
+          </figure>
         </section>
 
-        <section
-          className="outreach-section"
-          aria-labelledby="outreach-steps-title"
-        >
+        <section className="outreach-section" aria-labelledby="why-title">
+          <div className="outreach-section-heading">
+            <span className="outreach-eyebrow">
+              <Heart size={15} aria-hidden="true" /> Why preschools use HopeHeart
+            </span>
+            <h2 id="why-title">Care that families can feel at home</h2>
+          </div>
+          <div className="sch-why">
+            <article>
+              <span className="sch-why-icon sch-tint-sun" aria-hidden="true">
+                <HeartHandshake size={24} />
+              </span>
+              <h3>Closer to parents</h3>
+              <p>
+                A small, daily sign of care from your preschool that families
+                share at home.
+              </p>
+            </article>
+            <article>
+              <span className="sch-why-icon sch-tint-leaf" aria-hidden="true">
+                <Clock3 size={24} />
+              </span>
+              <h3>No extra work for teachers</h3>
+              <p>
+                You introduce HopeHeart once. We look after the platform,
+                parent sign-up and support.
+              </p>
+            </article>
+            <article>
+              <span className="sch-why-icon sch-tint-sky" aria-hidden="true">
+                <ShieldCheck size={24} />
+              </span>
+              <h3>Gentle and safe</h3>
+              <p>
+                No scores, no streaks, no pressure. A wellbeing tool, not a
+                medical service.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section className="outreach-section" aria-labelledby="outreach-steps-title">
           <div className="outreach-section-heading">
             <span className="outreach-eyebrow">
               <Sprout size={15} aria-hidden="true" /> What families get
             </span>
-            <h2 id="outreach-steps-title">Three simple daily experiences</h2>
+            <h2 id="outreach-steps-title">The daily five</h2>
             <p className="sch-section-lead">
-              Families meet them as the daily five: a feelings check-in, a
-              breathing pause, a little game, a short story and a weekly family
-              idea. They can do one or all five, in any order.
+              Five short moments for a child and a grown-up. Families can do
+              one, or all five, in any order.
             </p>
           </div>
-          <ol className="outreach-step-list">
-            <li>
-              <article
-                className="outreach-step-card"
-                aria-labelledby="express-heading"
-              >
-                <figure className="outreach-step-art outreach-express-art">
-                  <img
-                    className="outreach-express-mascot"
-                    src="/images/hopebuddy.webp"
-                    alt="HopeBuddy offers a warm welcome as children find words for their feelings."
-                    loading="lazy"
-                  />
-                  <div className="outreach-feeling-cloud" aria-hidden="true">
-                    {["happy", "calm", "worried", "sad", "angry", "tired"].map(
-                      feeling => (
-                        <span key={feeling}>{feeling}</span>
-                      )
-                    )}
-                  </div>
-                </figure>
-                <span className="outreach-step-number">01</span>
-                <h3 id="express-heading">Express</h3>
-                <p className="outreach-step-title">Let feelings lead.</p>
-                <p className="outreach-step-description">
-                  Children choose how they feel: happy, calm, worried, sad,
-                  angry or tired. Naming a feeling builds emotional awareness
-                  and can open a warm conversation at home.
-                </p>
-                <p className="outreach-step-audience">
-                  <strong>For children:</strong> a safe way to express
-                  themselves and feel heard.
-                </p>
-              </article>
-            </li>
-            <li>
-              <article
-                className="outreach-step-card"
-                aria-labelledby="learn-heading"
-              >
-                <figure className="outreach-step-art outreach-story-art">
-                  <span className="outreach-story-moon" aria-hidden="true">
-                    <Moon size={43} />
+          <ol className="sch-five">
+            {moments.map(moment => {
+              const Icon = moment.icon;
+              return (
+                <li key={moment.label} className={`sch-tint-${moment.tone}`}>
+                  <span className="sch-five-icon" aria-hidden="true">
+                    <Icon size={22} />
                   </span>
-                  <span
-                    className="outreach-story-star outreach-story-star-a"
-                    aria-hidden="true"
-                  >
-                    ✦
-                  </span>
-                  <span
-                    className="outreach-story-star outreach-story-star-b"
-                    aria-hidden="true"
-                  >
-                    ✧
-                  </span>
-                  <span className="outreach-story-book" aria-hidden="true">
-                    <BookOpen size={47} strokeWidth={1.5} />
-                  </span>
-                  <figcaption className="outreach-sr-only">
-                    An open storybook beneath a little moon and stars.
-                  </figcaption>
-                </figure>
-                <span className="outreach-step-number">02</span>
-                <h3 id="learn-heading">Learn</h3>
-                <p className="outreach-step-title">
-                  Let a story start the talk.
-                </p>
-                <p className="outreach-step-description">
-                  Short, child-friendly stories explore kindness, honesty,
-                  respect and courage. Parents and children can talk about the
-                  lesson together.
-                </p>
-                <p className="outreach-step-audience">
-                  <strong>For families:</strong> shared learning that nurtures
-                  empathy and positive values.
-                </p>
-              </article>
-            </li>
-            <li>
-              <article
-                className="outreach-step-card"
-                aria-labelledby="connect-heading"
-              >
-                <figure className="outreach-step-art outreach-family-art">
-                  <img
-                    src={FAMILY_ILLUSTRATION}
-                    alt="A family sharing a little moment together."
-                    loading="lazy"
-                  />
-                </figure>
-                <span className="outreach-step-number">03</span>
-                <h3 id="connect-heading">Connect</h3>
-                <p className="outreach-step-title">Make space for together.</p>
-                <p className="outreach-step-description">
-                  A low-prep idea to draw together, play a game or share a
-                  screen-free chat. Small invitations can become joyful shared
-                  memories.
-                </p>
-                <p className="outreach-step-audience">
-                  <strong>For your preschool:</strong> a daily, visible show of
-                  care that strengthens parent trust.
-                </p>
-              </article>
-            </li>
+                  <span className="sch-five-time">{moment.time}</span>
+                  <h3>{moment.label}</h3>
+                  <p>{moment.text}</p>
+                </li>
+              );
+            })}
           </ol>
           <p className="sch-try">
-            Want to see it as a parent would?{" "}
+            Want to see it the way parents do?{" "}
             <a href={attributedHref("/#daily")}>
               Try today’s daily five <ArrowRight size={15} aria-hidden="true" />
             </a>
           </p>
         </section>
 
-        <section
-          className="outreach-section outreach-handoff"
-          aria-labelledby="handoff-title"
-        >
-          <div className="outreach-handoff-panel">
-            <span className="outreach-eyebrow sch-eyebrow-light">
-              How it works
+        <section className="outreach-section" aria-labelledby="handoff-title">
+          <div className="outreach-section-heading">
+            <span className="outreach-eyebrow">
+              <Users size={15} aria-hidden="true" /> How it works
             </span>
-            <h2 id="handoff-title">A simple handoff</h2>
-            <ol
-              className="sch-steps"
-              aria-label="Preschool introduces, HopeHeart manages, families connect"
-            >
-              <li>
-                <span className="sch-step-num">1</span>
-                <strong>Preschool introduces</strong>
-                <span>Share HopeHeart with parents in your usual way.</span>
-              </li>
-              <li>
-                <span className="sch-step-num">2</span>
-                <strong>HopeHeart manages</strong>
-                <span>We look after the platform and support parents.</span>
-              </li>
-              <li>
-                <span className="sch-step-num">3</span>
-                <strong>Families connect</strong>
-                <span>Five small moments at home, at their own pace.</span>
-              </li>
-            </ol>
-            <div className="outreach-handoff-columns">
-              <section aria-labelledby="preschool-brings-title">
-                <h3 id="preschool-brings-title">Your preschool brings</h3>
-                <ul className="sch-checks">
-                  <li>
-                    <Check size={17} aria-hidden="true" /> Introduces HopeHeart
-                    to parents
-                  </li>
-                  <li>
-                    <Check size={17} aria-hidden="true" /> Shares what matters to
-                    families
-                  </li>
-                  <li>
-                    <Check size={17} aria-hidden="true" /> Encourages parents to
-                    join the daily routine
-                  </li>
-                </ul>
-              </section>
-              <section aria-labelledby="hopeheart-handles-title">
-                <h3 id="hopeheart-handles-title">HopeHeart handles</h3>
-                <ul className="sch-checks">
-                  <li>
-                    <Check size={17} aria-hidden="true" /> Technology and platform
-                    upkeep
-                  </li>
-                  <li>
-                    <Check size={17} aria-hidden="true" /> Parent registration and
-                    support
-                  </li>
-                  <li>
-                    <Check size={17} aria-hidden="true" /> Daily moods, stories and
-                    activities
-                  </li>
-                </ul>
-              </section>
-            </div>
+            <h2 id="handoff-title">Three simple steps</h2>
           </div>
+          <ol className="sch-flow">
+            <li>
+              <span className="sch-step-num">1</span>
+              <h3>Your preschool introduces it</h3>
+              <p>Share HopeHeart with parents in your usual way and say why it matters to you.</p>
+            </li>
+            <li>
+              <span className="sch-step-num">2</span>
+              <h3>HopeHeart takes care of it</h3>
+              <p>We handle the technology, parent registration, support and every day’s content.</p>
+            </li>
+            <li>
+              <span className="sch-step-num">3</span>
+              <h3>Families connect</h3>
+              <p>Parents and children share a few calm minutes at home, at their own pace.</p>
+            </li>
+          </ol>
         </section>
 
         <section className="outreach-section" aria-labelledby="faq-title">
@@ -324,7 +299,7 @@ function Schools() {
               <p>
                 No. Your preschool introduces HopeHeart to parents. HopeHeart
                 looks after the platform, parent registration and support, and
-                the daily moods, stories and activities.
+                the daily feelings check-ins, stories and activities.
               </p>
             </details>
             <details>
@@ -349,13 +324,12 @@ function Schools() {
             </details>
             <details>
               <summary>
-                What information does the demo form collect? <ChevronDown size={18} aria-hidden="true" />
+                What does the demo form collect? <ChevronDown size={18} aria-hidden="true" />
               </summary>
               <p>
                 Only the adult contact details you enter, so we can follow up.
-                Please don’t include a child’s name or health information. You
-                can read more in our{" "}
-                <a href={attributedHref("/privacy")}>privacy note</a>.
+                Please don’t include a child’s name or health information. See
+                our <a href={attributedHref("/privacy")}>privacy note</a>.
               </p>
             </details>
           </div>
@@ -371,7 +345,7 @@ function Schools() {
               <span className="outreach-eyebrow">
                 <Heart size={15} aria-hidden="true" /> For your preschool
               </span>
-              <h2 id="demo-heading">Book a 15-minute demo</h2>
+              <h2 id="demo-heading">See HopeHeart in 15 minutes</h2>
               <p>
                 Tell us a little about your school and the best way to reach
                 you.
@@ -399,7 +373,7 @@ function Schools() {
                 </li>
               </ol>
               <p className="outreach-demo-note">
-                A time is not booked automatically. Prefer to chat first?{" "}
+                Prefer to chat first?{" "}
                 <a href={WHATSAPP_URL} target="_blank" rel="noreferrer">
                   Message us on WhatsApp
                 </a>
