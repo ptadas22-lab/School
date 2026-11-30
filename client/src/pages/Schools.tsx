@@ -338,9 +338,9 @@ function Schools() {
                 What does it cost? <ChevronDown size={18} aria-hidden="true" />
               </summary>
               <p>
-                It depends on the package and how many classes or branches you
-                have. We share pricing in the 15-minute demo, and you can start
-                with a single-class pilot.
+                ₹1,999 per month. You can start with a single-class pilot,
+                and we’ll go through the details with you in the 15-minute
+                demo.
               </p>
             </details>
             <details>

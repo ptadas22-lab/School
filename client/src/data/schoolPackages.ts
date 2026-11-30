@@ -17,7 +17,7 @@ export const schoolPackages: SchoolPackage[] = [
     id: "pilot",
     name: "Pilot",
     forWho: "Try HopeHeart with one class first",
-    price: null,
+    price: "₹1,999 / month",
     priceNote: "Short trial period",
     includes: [
       "The daily five for every family in one class",
@@ -30,7 +30,7 @@ export const schoolPackages: SchoolPackage[] = [
     id: "preschool",
     name: "Whole preschool",
     forWho: "Every class and every family in your preschool",
-    price: null,
+    price: "₹1,999 / month",
     priceNote: "Billed per preschool",
     highlight: true,
     includes: [
@@ -44,7 +44,7 @@ export const schoolPackages: SchoolPackage[] = [
     id: "group",
     name: "Group",
     forWho: "Several branches or a preschool chain",
-    price: null,
+    price: "₹1,999 / month",
     priceNote: "Tailored to your branches",
     includes: [
       "Everything in Whole preschool, for every branch",
