@@ -1605,3 +1605,36 @@
 @media (max-width: 640px) { .sch-problems { grid-template-columns: 1fr; } }
 .sch-package-for { min-height: 3.2em; }
 @media (max-width: 960px) { .sch-package-for { min-height: 0; } }
+
+/* How it helps your school */
+.sch-benefits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.sch-benefits article {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 28px;
+  border-radius: 24px;
+  background: var(--tint);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+}
+.sch-benefits h3 { margin: 0; font-family: var(--cw-display); font-weight: 600; font-size: 22px; color: var(--cw-ink); }
+.sch-benefits .sch-checks li { color: var(--cw-ink); }
+.sch-day {
+  margin-top: 24px;
+  padding: 28px 32px;
+  border-radius: 24px;
+  background: #fff;
+  border: 1px solid var(--cw-line);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.sch-day h3 { margin: 0; font-family: var(--cw-display); font-weight: 600; font-size: 20px; color: var(--cw-ink); }
+.sch-day ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin: 0; padding: 0; list-style: none; }
+.sch-day li { display: flex; flex-direction: column; gap: 4px; padding-left: 16px; border-left: 3px solid #f6d98b; }
+.sch-day strong { font-family: var(--cw-display); font-weight: 600; font-size: 17px; color: var(--cw-orange); }
+.sch-day span { font-size: 16px; line-height: 1.55; color: var(--cw-ink); }
+@media (max-width: 960px) {
+  .sch-benefits, .sch-day ol { grid-template-columns: 1fr; }
+  .sch-day { padding: 24px 20px; }
+}

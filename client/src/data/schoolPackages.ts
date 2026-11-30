@@ -88,3 +88,37 @@ export const schoolProblems = [
       "There are no scores, streaks or rankings. Many moments lead away from the screen, such as a slow family walk or a thank-you note.",
   },
 ] as const;
+
+// How HopeHeart helps a school, grouped by who benefits.
+export const schoolBenefits = [
+  {
+    id: "school",
+    title: "For your preschool",
+    tone: "sun",
+    points: [
+      "A daily touchpoint with every family, from your preschool",
+      "A wellbeing offer you can talk about with new parents",
+      "Start small with one class, then grow at your pace",
+    ],
+  },
+  {
+    id: "teachers",
+    title: "For your teachers",
+    tone: "leaf",
+    points: [
+      "Nothing new to plan, run or mark",
+      "HopeHeart answers parent questions and sign-up help",
+      "A shared language for feelings that teachers can also use in class",
+    ],
+  },
+  {
+    id: "families",
+    title: "For your families",
+    tone: "sky",
+    points: [
+      "Five short, ready-made moments to share each day",
+      "Tips for grown-ups on how to respond to feelings",
+      "No scores, no streaks and no pressure",
+    ],
+  },
+] as const;

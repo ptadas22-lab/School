@@ -15,7 +15,11 @@ import {
   Users,
 } from "lucide-react";
 import DemoForm from "@/components/DemoForm";
-import { schoolPackages, schoolProblems } from "@/data/schoolPackages";
+import {
+  schoolBenefits,
+  schoolPackages,
+  schoolProblems,
+} from "@/data/schoolPackages";
 import CwPage from "@/components/CwPage";
 import PageMetadata from "@/components/PageMetadata";
 import {
@@ -184,10 +188,50 @@ function Schools() {
           </figure>
         </section>
 
+        <section className="outreach-section" aria-labelledby="helps-title">
+          <div className="outreach-section-heading">
+            <span className="outreach-eyebrow">
+              <School size={15} aria-hidden="true" /> How it helps your school
+            </span>
+            <h2 id="helps-title">Good for your preschool, your teachers and your families</h2>
+          </div>
+          <div className="sch-benefits">
+            {schoolBenefits.map(group => (
+              <article key={group.id} className={`sch-tint-${group.tone}`}>
+                <h3>{group.title}</h3>
+                <ul className="sch-checks">
+                  {group.points.map(point => (
+                    <li key={point}>
+                      <Check size={17} aria-hidden="true" /> {point}
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+          <div className="sch-day">
+            <h3>What it looks like in practice</h3>
+            <ol>
+              <li>
+                <strong>Day one</strong>
+                <span>Your preschool shares HopeHeart with parents, in your usual way.</span>
+              </li>
+              <li>
+                <strong>Every evening</strong>
+                <span>At home, a child checks in with a feeling and shares a short story with a grown-up.</span>
+              </li>
+              <li>
+                <strong>Every day after</strong>
+                <span>Your preschool stays part of family time at home, with no extra work for teachers.</span>
+              </li>
+            </ol>
+          </div>
+        </section>
+
         <section className="outreach-section" aria-labelledby="why-title">
           <div className="outreach-section-heading">
             <span className="outreach-eyebrow">
-              <Heart size={15} aria-hidden="true" /> How HopeHeart helps your preschool
+              <Heart size={15} aria-hidden="true" /> Challenges we help with
             </span>
             <h2 id="why-title">Common challenges for preschools</h2>
             <p className="sch-section-lead">
