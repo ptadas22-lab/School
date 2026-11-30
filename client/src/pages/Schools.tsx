@@ -4,19 +4,18 @@ import {
   BookOpen,
   Check,
   ChevronDown,
-  Clock3,
   Flower2,
   Heart,
   HeartHandshake,
   MessageCircle,
   School,
-  ShieldCheck,
   Sparkles,
   Sprout,
   Sun,
   Users,
 } from "lucide-react";
 import DemoForm from "@/components/DemoForm";
+import { schoolPackages, schoolProblems } from "@/data/schoolPackages";
 import CwPage from "@/components/CwPage";
 import PageMetadata from "@/components/PageMetadata";
 import {
@@ -67,6 +66,8 @@ const moments = [
     text: "A no-prep family idea, like a slow walk or a thank-you note.",
   },
 ] as const;
+
+const tones = ["sun", "leaf", "ember", "sky", "night", "sun"] as const;
 
 function Schools() {
   const [showStickyDemo, setShowStickyDemo] = useState(false);
@@ -186,41 +187,26 @@ function Schools() {
         <section className="outreach-section" aria-labelledby="why-title">
           <div className="outreach-section-heading">
             <span className="outreach-eyebrow">
-              <Heart size={15} aria-hidden="true" /> Why preschools use HopeHeart
+              <Heart size={15} aria-hidden="true" /> How HopeHeart helps your preschool
             </span>
-            <h2 id="why-title">Care that families can feel at home</h2>
+            <h2 id="why-title">Common challenges for preschools</h2>
+            <p className="sch-section-lead">
+              And what HopeHeart does about each one.
+            </p>
           </div>
-          <div className="sch-why">
-            <article>
-              <span className="sch-why-icon sch-tint-sun" aria-hidden="true">
-                <HeartHandshake size={24} />
-              </span>
-              <h3>Closer to parents</h3>
-              <p>
-                A small, daily sign of care from your preschool that families
-                share at home.
-              </p>
-            </article>
-            <article>
-              <span className="sch-why-icon sch-tint-leaf" aria-hidden="true">
-                <Clock3 size={24} />
-              </span>
-              <h3>No extra work for teachers</h3>
-              <p>
-                You introduce HopeHeart once. We look after the platform,
-                parent sign-up and support.
-              </p>
-            </article>
-            <article>
-              <span className="sch-why-icon sch-tint-sky" aria-hidden="true">
-                <ShieldCheck size={24} />
-              </span>
-              <h3>Gentle and safe</h3>
-              <p>
-                No scores, no streaks, no pressure. A wellbeing tool, not a
-                medical service.
-              </p>
-            </article>
+          <div className="sch-problems">
+            {schoolProblems.map((item, index) => (
+              <article key={item.problem}>
+                <span className={`sch-problem-num sch-tint-${tones[index % tones.length]}`}>
+                  {index + 1}
+                </span>
+                <h3>{item.problem}</h3>
+                <p>
+                  <strong>How HopeHeart helps: </strong>
+                  {item.answer}
+                </p>
+              </article>
+            ))}
           </div>
         </section>
 
@@ -284,6 +270,61 @@ function Schools() {
           </ol>
         </section>
 
+        <section
+          id="packages"
+          className="outreach-section"
+          aria-labelledby="packages-title"
+        >
+          <div className="outreach-section-heading">
+            <span className="outreach-eyebrow">
+              <Sparkles size={15} aria-hidden="true" /> School packages
+            </span>
+            <h2 id="packages-title">Choose how you’d like to start</h2>
+            <p className="sch-section-lead">
+              Every package includes the full daily five for families and
+              HopeHeart’s support. We’ll confirm the details with you in the
+              demo.
+            </p>
+          </div>
+          <div className="sch-packages">
+            {schoolPackages.map(pkg => (
+              <article
+                key={pkg.id}
+                className={`sch-package${pkg.highlight ? " is-highlight" : ""}`}
+                aria-labelledby={`pkg-${pkg.id}`}
+              >
+                {pkg.highlight && <span className="sch-package-tag">Recommended</span>}
+                <h3 id={`pkg-${pkg.id}`}>{pkg.name}</h3>
+                <p className="sch-package-for">{pkg.forWho}</p>
+                <p className="sch-package-price">
+                  {pkg.price ?? "Price on request"}
+                  {pkg.priceNote && <small>{pkg.priceNote}</small>}
+                </p>
+                <ul className="sch-checks">
+                  {pkg.includes.map(item => (
+                    <li key={item}>
+                      <Check size={17} aria-hidden="true" /> {item}
+                    </li>
+                  ))}
+                </ul>
+                <a
+                  className={pkg.highlight ? "outreach-primary-button sch-package-btn" : "sch-package-btn sch-package-btn-quiet"}
+                  href="#demo"
+                  onClick={() => {
+                    trackOutreachEvent("button_click", `package_${pkg.id}`);
+                    const note = document.getElementById("demo-note") as HTMLTextAreaElement | null;
+                    if (note && !note.value.trim()) {
+                      note.value = `We’re interested in the ${pkg.name} package.`;
+                    }
+                  }}
+                >
+                  Ask about {pkg.name} <ArrowRight size={16} aria-hidden="true" />
+                </a>
+              </article>
+            ))}
+          </div>
+        </section>
+
         <section className="outreach-section" aria-labelledby="faq-title">
           <div className="outreach-section-heading">
             <span className="outreach-eyebrow">
@@ -292,6 +333,26 @@ function Schools() {
             <h2 id="faq-title">Good to know</h2>
           </div>
           <div className="sch-faq">
+            <details>
+              <summary>
+                What does it cost? <ChevronDown size={18} aria-hidden="true" />
+              </summary>
+              <p>
+                It depends on the package and how many classes or branches you
+                have. We share pricing in the 15-minute demo, and you can start
+                with a single-class pilot.
+              </p>
+            </details>
+            <details>
+              <summary>
+                How do we introduce it to parents? <ChevronDown size={18} aria-hidden="true" />
+              </summary>
+              <p>
+                In your usual way: a message to parents, a note in your
+                newsletter or a word at a parent meeting. HopeHeart takes care
+                of parent registration and support after that.
+              </p>
+            </details>
             <details>
               <summary>
                 Does this add work for teachers? <ChevronDown size={18} aria-hidden="true" />
